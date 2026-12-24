@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trắc nghiệm CNXHKH · SP1035</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f4f7f2,#0c1a14);
+  --card:light-dark(#ffffff,#13261d);
+  --ink:light-dark(#10231a,#e6f0ea);
+  --mute:light-dark(#55695e,#9db3a6);
+  --deep:light-dark(#0f3d2b,#0a2a1d);
+  --line:light-dark(#d6e2d9,#24402f);
+  --acc:#f2662a;
+  --ok:light-dark(#1d7a46,#5fd18f);
+  --okbg:light-dark(#e3f4ea,#173a27);
+  --bad:light-dark(#c3261b,#ff8a7d);
+  --badbg:light-dark(#fde7e4,#3e1c18);
+  --warn:light-dark(#8a5a00,#ffcf6b);
+  --warnbg:light-dark(#fff4d9,#352a10);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;
+  overflow-x:clip;
+}
+
+header{
+  background:var(--deep);
+  color:#eaf5ee;
+  padding:22px max(4vw,16px) 18px;
+}
+header .in,main{max-width:1100px;margin:0 auto}
+.hdr-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+}
+h1{
+  font-size:clamp(28px,4.4vw,44px);
+  line-height:1.05;
+  margin:0 0 6px;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+header p{margin:0;color:#b9d3c3;max-width:70ch}
+
+/* Nút chuyển đổi Sáng/Tối ở góc phải header */
+.theme-btn{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:40px;
+  padding:0 12px;
+  border-radius:10px;
+  border:1px solid #ffffff30;
+  background:#ffffff14;
+  color:#eaf5ee;
+  font:inherit;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.theme-btn:hover{background:#ffffff24;border-color:#ffffff55}
+.theme-btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 22px;
+  margin-top:14px;
+  font-size:15px;
+}
+.stats b{font-size:22px;color:#fff;margin-right:4px}
+.stats .sc b{color:var(--acc)}
+.bar{
+  height:6px;
+  background:#ffffff22;
+  border-radius:3px;
+  margin-top:12px;
+  overflow:hidden;
+}
+.bar i{
+  display:block;
+  height:100%;
+  background:var(--acc);
+  width:0;
+  transition:width .3s;
+}
+
+main{
+  padding:18px max(4vw,16px) 48px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 280px;
+  gap:22px;
+}
+@media(max-width:860px){
+  main{grid-template-columns:minmax(0,1fr)}
+}
+
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:end;
+  margin-bottom:14px;
+  grid-column:1/-1;
+}
+label{
+  font-size:13px;
+  color:var(--mute);
+  display:grid;
+  gap:4px;
+}
+select,button{
+  font:inherit;
+  font-size:16px;
+  min-height:44px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  padding:0 12px;
+}
+select{max-width:100%}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,.opt:focus-visible{
+  outline:3px solid var(--acc);
+  outline-offset:2px;
+}
+button.pri{
+  background:var(--deep);
+  color:#fff;
+  border-color:transparent;
+}
+button:disabled{opacity:.5;cursor:default}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:clamp(16px,3vw,28px);
+}
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:12px;
+  font-size:13px;
+}
+.tag{
+  padding:3px 10px;
+  border-radius:99px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  color:var(--mute);
+}
+.tag.ch{
+  background:var(--deep);
+  color:#fff;
+  border-color:transparent;
+}
+.tag.mk{
+  background:var(--acc);
+  color:#fff;
+  border-color:transparent;
+  font-weight:600;
+}
+
+.qn{font-size:14px;color:var(--mute);margin:0 0 4px}
+.stem{
+  font-size:clamp(18px,2.3vw,21px);
+  font-weight:600;
+  line-height:1.4;
+  margin:0 0 16px;
+}
+.opts{display:grid;gap:8px}
+.opt{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  text-align:left;
+  font-weight:500;
+  padding:11px 14px;
+  min-height:48px;
+  border-radius:12px;
+  width:100%;
+  transition:border-color .15s,background .15s;
+}
+.opt .l{
+  flex:none;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--bg);
+  font-weight:700;
+  font-size:14px;
+}
+.opt:hover:not([disabled]){border-color:var(--deep)}
+.opt[disabled]{opacity:1;cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok .l{background:var(--ok);color:#fff}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.bad .l{background:var(--bad);color:#fff}
+
+.fb{
+  margin-top:16px;
+  padding:14px 16px;
+  border-radius:12px;
+  background:var(--bg);
+  border:1px solid var(--line);
+}
+.fb h3{margin:0 0 6px;font-size:16px}
+.fb.ok h3{color:var(--ok)}
+.fb.bad h3{color:var(--bad)}
+.fb p{margin:0}
+
+.nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:18px;
+  justify-content:space-between;
+}
+.nav div{display:flex;gap:8px;flex-wrap:wrap}
+button.mk{border-color:var(--acc);color:var(--acc)}
+button.mk.on{background:var(--acc);color:#fff}
+
+aside .card{padding:16px}
+aside h2{font-size:16px;margin:0 0 10px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(38px,1fr));
+  gap:5px;
+  max-height:320px;
+  overflow:auto;
+  padding:2px;
+}
+.grid button{
+  min-height:38px;
+  padding:0;
+  font-size:13px;
+  font-weight:600;
+  border-radius:8px;
+}
+.grid .ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.grid .bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.grid .m{box-shadow:inset 0 -4px 0 var(--acc)}
+.grid .cur{outline:2px solid var(--acc)}
+
+.secs{display:grid;gap:8px;margin-top:16px;font-size:14px}
+.secs .row{display:grid;gap:3px}
+.secs .row span{display:flex;justify-content:space-between;gap:8px}
+.secs .t{
+  height:8px;
+  border-radius:4px;
+  background:var(--bg);
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.secs .t i{display:block;height:100%;background:var(--ok)}
+
+.empty{color:var(--mute)}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+kbd{
+  font:inherit;
+  font-size:12px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:0 4px;
+}
+
+@media(max-width:560px){
+  .hdr-top{flex-direction:column;align-items:stretch}
+  .theme-btn{align-self:flex-end}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Header -->
+<header>
+  <div class="in">
+    <div class="hdr-top">
+      <div>
+        <h1>Trắc nghiệm CNXHKH · SP1035</h1>
+        <p>Tổng hợp 70 câu hỏi trắc nghiệm ôn tập môn Chủ nghĩa xã hội khoa học (Phần 1–4). Chọn đáp án để được chấm ngay, kèm giải thích chi tiết.</p>
+      </div>
+      <button type="button" id="bTheme" class="theme-btn" aria-label="Chuyển đổi giao diện Sáng/Tối">
+        <span id="themeIcon" aria-hidden="true">☀️</span>
+        <span id="themeText">Sáng / Tối</span>
+      </button>
+    </div>
+    <div class="stats">
+      <span><b id="sDone">0</b>đã làm</span>
+      <span class="sc"><b id="sOk">0</b>đúng</span>
+      <span><b id="sBad">0</b>sai</span>
+      <span><b id="sTot">0</b>câu trong bộ lọc</span>
+      <span><b id="sMark">0</b>đã đánh dấu</span>
+    </div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main>
+  <!-- Bộ lọc & thao tác -->
+  <div class="filters">
+    <label for="fPart">
+      Phần
+      <select id="fPart">
+        <option value="">Tất cả phần</option>
+        <option value="1">Phần 1 · Cách thức đánh giá môn học</option>
+        <option value="2">Phần 2 · Sứ mệnh lịch sử của giai cấp công nhân</option>
+        <option value="3">Phần 3 · Dân chủ XHCN, Nhà nước pháp quyền &amp; Cơ cấu XH-GC</option>
+        <option value="4">Phần 4 · Gia đình, Dân tộc &amp; Tôn giáo</option>
+      </select>
+    </label>
+    <label for="fMode">
+      Hiển thị
+      <select id="fMode">
+        <option value="all">Tất cả câu</option>
+        <option value="todo">Chưa làm</option>
+        <option value="wrong">Câu làm sai</option>
+        <option value="mark">Câu đã đánh dấu</option>
+      </select>
+    </label>
+    <button id="bShuf" type="button">Trộn thứ tự</button>
+    <button id="bReset" type="button">Làm lại từ đầu</button>
+  </div>
+
+  <!-- Thẻ câu hỏi chính -->
+  <section class="card" id="qcard" aria-live="polite"></section>
+
+  <!-- Cột phải: Danh sách câu & Tỉ lệ đúng -->
+  <aside>
+    <div class="card">
+      <h2>Danh sách câu</h2>
+      <div class="grid" id="grid"></div>
+      <h2 style="margin-top:16px">Tỉ lệ đúng theo phần</h2>
+      <div class="secs" id="secs"></div>
+      <p class="small">
+        Phím tắt: <kbd>A</kbd>–<kbd>D</kbd> chọn đáp án, <kbd>←</kbd> <kbd>→</kbd> chuyển câu, <kbd>M</kbd> đánh dấu. Ô có gạch cam bên dưới là câu đã đánh dấu. Tiến độ lưu trên trình duyệt này.
+      </p>
+    </div>
+  </aside>
+</main>
+
+<script>
+{
+const SEC = {
+  "1": "Phần 1 · Cách thức đánh giá môn học (SP1035)",
+  "2": "Phần 2 · Sứ mệnh lịch sử của giai cấp công nhân",
+  "3": "Phần 3 · Dân chủ XHCN, Nhà nước pháp quyền & Cơ cấu XH-GC",
+  "4": "Phần 4 · Gia đình, Dân tộc & Tôn giáo"
+};
+
+const Q = [
+  // PHẦN 1 (10 câu)
+  {id:"P1#1", part:1, num:"1", stem:"Cách tính điểm bài tập môn Chủ nghĩa xã hội khoa học bao gồm các thành phần nào?", opts:[["A","Bài tập lớn, bài tập trên lớp, bài tập trên BK-LMS"],["B","Xem tất cả các Video clip tóm tắt bài giảng và hoàn thành bài kiểm tra trắc nghiệm trên BK-LMS"],["C","Thi giữa kì, thảo luận, bài tập trên lớp, bài tập trên BK-LMS"],["D","Chuyên cần, phát biểu, bài tự học. Hoặc các hình thức khác như: thảo luận, bài tập nhỏ,... do GV quy định."]], ans:"D", exp:"Theo file \"Cách thức đánh giá môn học\", điểm đánh giá thường xuyên (BT) gồm: điểm chuyên cần, điểm phát biểu xây dựng bài, bài tập nhỏ, thảo luận nhóm, và bài tự học Blended Learning."},
+  {id:"P1#2", part:1, num:"2", stem:"Cách tính điểm môn Chủ nghĩa xã hội khoa học bao gồm các thành phần nào?", opts:[["A","Thi kết thúc môn, bài tập lớn"],["B","Bài tập, bài tập lớn, thi kết thúc học phần"],["C","Thi giữa kì, thi cuối kì"],["D","Bài tập, thi kết thúc môn"]], ans:"B", exp:"BT (20%) + BTL (20%) + Thi kết thúc môn (60%) = 100%."},
+  {id:"P1#3", part:1, num:"3", stem:"Điều kiện để được dự thi kết thúc môn Chủ nghĩa xã hội khoa học là gì?", opts:[["A","Điểm BTL phải lớn hơn 0 (không); xem tất cả các video hướng dẫn học tập; hoàn thành các bài kiểm tra trắc nghiệm trên BK-LMS (đạt từ 50% số điểm trở lên/bài)."],["B","Hoàn thành bài tập lớn; xem tất cả các video hướng dẫn học tập; hoàn thành các bài kiểm tra trắc nghiệm trên BK-LMS (đạt từ 50% số điểm trở lên/bài); không vắng quá 20% số tiết của môn học."],["C","Điểm BT, BTL phải lớn hơn 0 (không); hoàn thành các bài kiểm tra trắc nghiệm trên BK-LMS (mỗi bài đạt từ 5 điểm trở lên); không vắng quá 20%/tổng số buổi học trực tiếp trên lớp; hoàn thành bài tự học Blended Learning."],["D","Hoàn thành bài kiểm tra trắc nghiệm trên BK-LMS; xem tất cả các video hướng dẫn học tập; không vắng quá 20% số tiết của môn học."]], ans:"C", exp:"Khớp chính xác với nguyên văn trong file quy định đánh giá môn học."},
+  {id:"P1#4", part:1, num:"4", stem:"Thời gian làm bài thi kết thúc môn Chủ nghĩa xã hội khoa học là bao nhiêu phút?", opts:[["A","80 phút"],["B","70 phút"],["C","50 phút"],["D","60 phút"]], ans:"C", exp:"Theo quy định: Thời gian thi 50 phút."},
+  {id:"P1#5", part:1, num:"5", stem:"Hình thức làm bài tập lớn môn Chủ nghĩa xã hội khoa học như thế nào?", opts:[["A","Làm tiểu luận dưới sự hướng dẫn của giảng viên"],["B","Làm bài tập trắc nghiệm trên lớp"],["C","Thuyết trình"],["D","Thảo luận nhóm"]], ans:"A", exp:"Sinh viên thực hiện BTL/TL theo nhóm, dưới sự hướng dẫn của giảng viên, dung lượng tối thiểu 30 - tối đa 40 trang A4 đánh máy."},
+  {id:"P1#6", part:1, num:"6", stem:"Thi kết thúc môn Chủ nghĩa xã hội khoa học theo hình thức nào?", opts:[["A","Trắc nghiệm (không được sử dụng tài liệu)"],["B","Tự luận (loại hình đề thi mở, không sử dụng tài liệu)"],["C","Tự luận (loại hình đề thi mở, được sử dụng tài liệu)"],["D","20% trắc nghiệm, 80% tự luận (được sử dụng tài liệu)"]], ans:"A", exp:"Hình thức thi: Trắc nghiệm, sinh viên không sử dụng tài liệu."},
+  {id:"P1#7", part:1, num:"7", stem:"Môn học Chủ nghĩa xã hội khoa học là một trong ba bộ phận hợp thành của chủ nghĩa nào?", opts:[["A","Chủ nghĩa Mác - Lênin"],["B","Chủ nghĩa duy tâm"],["C","Chủ nghĩa duy vật biện chứng"],["D","Chủ nghĩa duy vật"]], ans:"A", exp:"Chủ nghĩa Mác - Lênin gồm 3 bộ phận cấu thành: Triết học Mác - Lênin, Kinh tế chính trị Mác - Lênin, và Chủ nghĩa xã hội khoa học."},
+  {id:"P1#8", part:1, num:"8", stem:"Thời gian nộp bài tập lớn môn Chủ nghĩa xã hội khoa học là khi nào?", opts:[["A","Ngày đi thi kết thúc môn học"],["B","Sau khi kết thúc môn học hai tuần"],["C","Ngày kết thúc môn học"],["D","Trước khi kết thúc môn học từ một đến hai tuần"]], ans:"D", exp:"Thời hạn nộp BTL: trước khi kết thúc môn học từ một đến hai tuần (GV quy định cụ thể)."},
+  {id:"P1#9", part:1, num:"9", stem:"Phần trăm số điểm bài tập, bài tập lớn, thi kết thúc môn theo thứ tự nào dưới đây là đúng?", opts:[["A","20%, 20%, 60%"],["B","10%, 20%, 70%"],["C","20%, 60%, 20%"],["D","10%, 10%, 80%"]], ans:"A", exp:"BT 20% + BTL 20% + Thi 60% = 100%."},
+  {id:"P1#10", part:1, num:"10", stem:"Bài tập lớn môn Chủ nghĩa xã hội khoa học được thực hiện bao nhiêu sinh viên/nhóm?", opts:[["A","Lớp ≥ 120 SV: chia 6-8 SV/nhóm. Lớp < 120 SV: chia 3-5 SV/nhóm."],["B","Lớp ≥ 120 SV: chia 7-10 SV/nhóm. Lớp < 120 SV: chia 3-6 SV/nhóm."],["C","Lớp ≥ 120 SV: chia 5-8 SV/nhóm. Lớp < 120 SV: chia 3-6 SV/nhóm."],["D","Lớp ≥ 120 SV: chia 6-10 SV/nhóm. Lớp < 120 SV: chia 3-5 SV/nhóm."]], ans:"C", exp:"Lớp ≥ 120 SV chia 5-8 SV/nhóm; lớp < 120 SV chia 3-6 SV/nhóm."},
+
+  // PHẦN 2 (20 câu)
+  {id:"P2#1", part:2, num:"1", stem:"Theo chủ nghĩa Mác - Lênin, đặc điểm nổi bật nhất giúp giai cấp công nhân trở thành lực lượng cách mạng là gì?", opts:[["A","Có số lượng đông đảo trong xã hội"],["B","Sở hữu tri thức khoa học công nghệ"],["C","Đại diện lực lượng sản xuất tiên tiến"],["D","Tham gia công nghiệp hóa hiện đại hóa"]], ans:"C", exp:"Giai cấp công nhân là con đẻ của nền đại công nghiệp, gắn liền với phương thức sản xuất tiên tiến nhất – đây là đặc điểm cơ bản quyết định vai trò lãnh đạo cách mạng của họ, chứ không chỉ vì số lượng đông hay việc tham gia công nghiệp hóa."},
+  {id:"P2#2", part:2, num:"2", stem:"Nội dung văn hóa - tư tưởng trong sứ mệnh lịch sử của giai cấp công nhân thể hiện chủ yếu ở khía cạnh nào?", opts:[["A","Đấu tranh chống lại ý thức hệ tư sản"],["B","Xây dựng mạng lưới truyền thông mới"],["C","Phát triển nền giáo dục phổ thông"],["D","Thực hiện tự do kinh doanh sản xuất"]], ans:"A", exp:"Nội dung văn hóa – tư tưởng là xây dựng hệ tư tưởng, nền văn hóa vô sản, xóa bỏ hệ tư tưởng tư sản và tàn dư tư tưởng của các giai cấp bóc lột khác."},
+  {id:"P2#3", part:2, num:"3", stem:"Vai trò lãnh đạo của giai cấp công nhân tại Việt Nam hiện nay chủ yếu thể hiện qua nội dung nào?", opts:[["A","Nâng cao mức sống cho dân cư đô thị"],["B","Mở rộng thị trường xuất khẩu lao động"],["C","Thực hiện công nghiệp hóa, hiện đại hóa"],["D","Phát triển mạng lưới giao thông vận tải"]], ans:"C", exp:"Vai trò lãnh đạo của giai cấp công nhân VN thể hiện qua vai trò của Đảng Cộng sản (đội tiên phong) trong lãnh đạo công nghiệp hóa, hiện đại hóa theo định hướng XHCN."},
+  {id:"P2#4", part:2, num:"4", stem:"Mâu thuẫn cơ bản giữa giai cấp công nhân và tư sản trong chủ nghĩa tư bản chủ yếu thể hiện ở khía cạnh nào?", opts:[["A","Định hướng phát triển ngành nghề lao động"],["B","Phân phối các nguồn lực thị trường lao động"],["C","Đối lập lợi ích về sở hữu tư liệu sản xuất"],["D","Quan hệ với tổ chức công đoàn truyền thống"]], ans:"C", exp:"Mâu thuẫn cơ bản là giữa lực lượng sản xuất xã hội hóa cao với quan hệ sản xuất dựa trên chế độ chiếm hữu tư nhân TBCN về tư liệu sản xuất."},
+  {id:"P2#5", part:2, num:"5", stem:"Điểm mới của giai cấp công nhân Việt Nam trong thời kỳ đổi mới thể hiện rõ ở khía cạnh nào?", opts:[["A","Gia tăng hoạt động ngoại thương xuất khẩu"],["B","Chủ động tiếp cận công nghệ hiện đại"],["C","Phát triển sản xuất nhỏ lẻ truyền thống"],["D","Tập trung vào các ngành dịch vụ tự do"]], ans:"B", exp:"Giai cấp công nhân VN thời kỳ đổi mới tăng nhanh về số lượng, đa dạng cơ cấu, chất lượng nâng lên, tiếp cận và làm chủ KHCN hiện đại."},
+  {id:"P2#6", part:2, num:"6", stem:"Ý nghĩa thực tiễn lớn nhất của việc nghiên cứu chủ nghĩa xã hội khoa học đối với sinh viên đại học hiện nay là:", opts:[["A","Lựa chọn nghề nghiệp toàn cầu"],["B","Trang bị nhận thức và niềm tin"],["C","Hội nhập văn hóa quốc tế"],["D","Quản lý doanh nghiệp thị trường"]], ans:"B", exp:"Giúp sinh viên nhận thức đúng đắn, khoa học về con đường đi lên CNXH, củng cố niềm tin, bản lĩnh chính trị, lập trường tư tưởng."},
+  {id:"P2#7", part:2, num:"7", stem:"Một điều kiện chủ quan quan trọng để thực hiện sứ mệnh lịch sử của giai cấp công nhân là gì?", opts:[["A","Ổn định sản xuất trong nền kinh tế mở"],["B","Gia tăng phúc lợi cho các tầng lớp khác"],["C","Mở rộng số lượng các doanh nghiệp mới"],["D","Trưởng thành về ý thức chính trị xã hội"]], ans:"D", exp:"Điều kiện chủ quan quan trọng nhất là sự trưởng thành về ý thức chính trị, giác ngộ lý luận cách mạng của giai cấp công nhân, dẫn dắt bởi Đảng Cộng sản."},
+  {id:"P2#8", part:2, num:"8", stem:"Trong điều kiện hiện nay, yêu cầu hàng đầu để giai cấp công nhân thực hiện sứ mệnh lịch sử là gì?", opts:[["A","Tăng cường đầu tư vào công nghệ"],["B","Nâng cao chất lượng nguồn nhân lực"],["C","Đổi mới phương thức quản lý sản xuất"],["D","Mở rộng giao lưu kinh tế quốc tế"]], ans:"B", exp:"Yêu cầu hàng đầu trong bối cảnh CMKH-CN và kinh tế tri thức là nâng cao chất lượng nguồn nhân lực (trình độ, kỹ năng, tác phong công nghiệp)."},
+  {id:"P2#9", part:2, num:"9", stem:"Đảng Cộng sản giữ vai trò then chốt trong việc thực hiện sứ mệnh lịch sử của giai cấp công nhân vì lý do gì?", opts:[["A","Đội tiền phong của giai cấp công nhân"],["B","Lãnh đạo phát triển lực lượng sản xuất"],["C","Đại diện quyền lợi của giới lao động"],["D","Quản lý mọi lĩnh vực xã hội hiện đại"]], ans:"A", exp:"Đảng Cộng sản là đội tiền phong của giai cấp công nhân, được trang bị lý luận Mác - Lênin, có khả năng đề ra đường lối lãnh đạo đúng đắn."},
+  {id:"P2#10", part:2, num:"10", stem:"Khi vận dụng phương pháp luận của chủ nghĩa xã hội khoa học để khảo sát thực tiễn xã hội Việt Nam hiện nay, yếu tố nào sau đây cần chú ý nhất?", opts:[["A","Phân tích điều kiện kinh tế xã hội"],["B","Xem nhẹ truyền thống bản địa"],["C","Áp dụng mô hình Đông Âu"],["D","Đề cao lý thuyết phương Tây"]], ans:"A", exp:"Phương pháp luận CNXHKH đòi hỏi xuất phát từ điều kiện kinh tế - xã hội cụ thể, tránh giáo điều rập khuôn mô hình nước khác."},
+  {id:"P2#11", part:2, num:"11", stem:"Yếu tố phân biệt cơ bản giữa chủ nghĩa xã hội khoa học với chủ nghĩa xã hội không tưởng là:", opts:[["A","Ưu tiên thị trường tự do"],["B","Nhấn mạnh vai trò tư sản"],["C","Luận giải tính tất yếu lịch sử"],["D","Xây dựng mô hình kinh tế"]], ans:"C", exp:"CNXHKH luận giải khoa học tính tất yếu lịch sử của sự thay thế hình thái KT-XH TBCN bằng CSCN, dựa trên duy vật lịch sử và sứ mệnh giai cấp công nhân – khác với CNXH không tưởng chỉ dừng ở mơ ước, phê phán đạo đức."},
+  {id:"P2#12", part:2, num:"12", stem:"Vận dụng kiến thức về các giai đoạn phát triển của chủ nghĩa xã hội khoa học, sinh viên có thể lý giải nguyên nhân thành công của công cuộc đổi mới ở Việt Nam chủ yếu ở khía cạnh nào?", opts:[["A","Vận dụng lý luận sáng tạo, phù hợp"],["B","Xây dựng nông nghiệp truyền thống"],["C","Áp dụng chính sách Liên Xô"],["D","Phát triển công nghiệp quốc phòng"]], ans:"A", exp:"Thành công đổi mới nhờ Đảng vận dụng sáng tạo chủ nghĩa Mác - Lênin phù hợp điều kiện cụ thể VN, không giáo điều rập khuôn."},
+  {id:"P2#13", part:2, num:"13", stem:"Để phân biệt chủ nghĩa xã hội khoa học với các khoa học chính trị - xã hội khác, sinh viên cần tập trung vào:", opts:[["A","Mô hình tổ chức nhà nước"],["B","Lịch sử phong trào công nhân"],["C","Đối tượng nghiên cứu môn học"],["D","Đấu tranh kinh tế nông dân"]], ans:"C", exp:"CNXHKH có đối tượng nghiên cứu riêng: quy luật chính trị - xã hội của quá trình hình thành, phát triển hình thái KT-XH CSCN – đây là căn cứ phân biệt với các khoa học chính trị - xã hội khác."},
+  {id:"P2#14", part:2, num:"14", stem:"Trong ba phát kiến vĩ đại của C. Mác và Ph. Ăngghen, học thuyết về giá trị thặng dư có ý nghĩa như thế nào?", opts:[["A","Vai trò của nhà nước"],["B","Khẳng định diệt vong tư bản"],["C","Tầng lớp trung lưu tăng"],["D","Nguyên nhân khởi nghĩa nông dân"]], ans:"B", exp:"Học thuyết giá trị thặng dư vạch trần bản chất bóc lột TBCN, luận chứng khoa học cho tính tất yếu diệt vong của CNTB và sự ra đời tất yếu của CNXH."},
+  {id:"P2#15", part:2, num:"15", stem:"Theo chủ nghĩa xã hội khoa học, điều kiện kinh tế - xã hội nào dẫn đến sự xuất hiện của giai cấp vô sản với tư cách lực lượng chính trị độc lập?", opts:[["A","Giáo dục phổ biến rộng rãi"],["B","Đại công nghiệp phát triển"],["C","Đô thị hóa mạnh mẽ"],["D","Tăng trưởng dân số nhanh"]], ans:"B", exp:"Sự phát triển của nền đại công nghiệp cơ khí TBCN tạo ra giai cấp vô sản hiện đại, từ đó hình thành ý thức giai cấp, trở thành lực lượng chính trị độc lập."},
+  {id:"P2#16", part:2, num:"16", stem:"Một trong những nhiệm vụ quan trọng của chủ nghĩa xã hội khoa học là:", opts:[["A","Đề cao vai trò thương nghiệp"],["B","Luận chứng thay thế tư bản"],["C","Khẳng định sở hữu tư nhân"],["D","Xây dựng mô hình kinh tế"]], ans:"B", exp:"Nhiệm vụ quan trọng là luận chứng khoa học tính tất yếu lịch sử của sự thay thế hình thái KT-XH TBCN bằng hình thái KT-XH CSCN, gắn với sứ mệnh giai cấp công nhân."},
+  {id:"P2#17", part:2, num:"17", stem:"Chủ nghĩa xã hội khoa học được hiểu theo nghĩa hẹp là:", opts:[["A","Lý luận phát triển tất yếu xã hội"],["B","Một trong ba bộ phận chủ nghĩa Mác - Lênin"],["C","Bộ phận của chủ nghĩa Mác - Lênin"],["D","Hệ tư tưởng của giai cấp công nhân"]], ans:"B", exp:"Theo nghĩa hẹp, CNXHKH là một trong ba bộ phận hợp thành chủ nghĩa Mác - Lênin (cùng Triết học và Kinh tế chính trị Mác - Lênin)."},
+  {id:"P2#18", part:2, num:"18", stem:"Trong các tiền đề cho sự ra đời của chủ nghĩa xã hội khoa học, thành tựu khoa học tự nhiên nào sau đây không phải là tiền đề quan trọng trực tiếp?", opts:[["A","Định luật bảo toàn và chuyển hoá năng lượng"],["B","Thuyết tương đối"],["C","Học thuyết tiến hóa"],["D","Học thuyết tế bào"]], ans:"B", exp:"Ba phát kiến tự nhiên là tiền đề trực tiếp: định luật bảo toàn/chuyển hóa năng lượng, học thuyết tế bào, học thuyết tiến hóa. Thuyết tương đối (Einstein) ra đời sau, không phải tiền đề."},
+  {id:"P2#19", part:2, num:"19", stem:"Ý nghĩa cơ bản nhất của \"giải phóng giai cấp công nhân\" trong chủ nghĩa Mác - Lênin là gì?", opts:[["A","Đấu tranh giành quyền lợi cá nhân kinh tế"],["B","Xóa bỏ chế độ bóc lột người lao động thuê"],["C","Tăng thu nhập cho người lao động sản xuất"],["D","Loại bỏ mọi hình thức phân biệt giai cấp"]], ans:"B", exp:"Giải phóng giai cấp công nhân về bản chất là xóa bỏ chế độ tư hữu TBCN và quan hệ bóc lột giá trị thặng dư (bóc lột lao động làm thuê)."},
+  {id:"P2#20", part:2, num:"20", stem:"Sứ mệnh lịch sử của giai cấp công nhân trước hết được xác định bởi yếu tố nào?", opts:[["A","Trình độ phát triển ý thức giai cấp"],["B","Vai trò trong lĩnh vực chính trị xã hội"],["C","Sự tăng trưởng về số lượng công nhân"],["D","Địa vị kinh tế trong sản xuất hiện đại"]], ans:"D", exp:"Sứ mệnh lịch sử trước hết được quy định bởi địa vị kinh tế - xã hội khách quan của giai cấp công nhân trong nền sản xuất đại công nghiệp hiện đại."},
+
+  // PHẦN 3 (20 câu)
+  {id:"P3#1", part:3, num:"1", stem:"Trong việc xây dựng Nhà nước pháp quyền xã hội chủ nghĩa ở Việt Nam, để phòng ngừa sự tha hóa quyền lực, biện pháp trọng yếu là:", opts:[["A","Ưu tiên phát triển công nghệ thông tin trong quản lý nhà nước"],["B","Tăng cường sự lãnh đạo của các tổ chức đoàn thể"],["C","Thể chế hóa quyền lực nhà nước, giám sát của nhân dân"],["D","Phân cấp mạnh mẽ cho các địa phương"]], ans:"C", exp:"Biện pháp trọng yếu là thể chế hóa quyền lực nhà nước bằng pháp luật (phân công, phối hợp, kiểm soát giữa lập pháp – hành pháp – tư pháp) đi đôi với tăng cường giám sát của nhân dân."},
+  {id:"P3#2", part:3, num:"2", stem:"Vì sao liên minh giữa giai cấp công nhân, nông dân và đội ngũ trí thức có ý nghĩa quyết định đối với sự nghiệp xây dựng chủ nghĩa xã hội ở Việt Nam?", opts:[["A","Tạo thành nền tảng chính trị - xã hội vững chắc cho đổi mới"],["B","Xóa bỏ nhanh chóng sự khác biệt về trình độ học vấn"],["C","Hạn chế tối đa mâu thuẫn nội bộ trong các tổ chức kinh tế"],["D","Loại bỏ hoàn toàn mọi hình thức phân hóa giàu nghèo trong xã hội"]], ans:"A", exp:"Liên minh công-nông-trí thức tạo thành nền tảng chính trị - xã hội, đảm bảo vai trò lãnh đạo của Đảng, ổn định chính trị, tạo động lực cho công nghiệp hóa, hiện đại hóa, đổi mới."},
+  {id:"P3#3", part:3, num:"3", stem:"Chính sách xã hội nào sau đây góp phần trực tiếp thúc đẩy sự đồng thuận trong khối liên minh giai cấp, tầng lớp?", opts:[["A","Đảm bảo quyền lợi chính đáng và giải quyết hài hòa lợi ích"],["B","Tăng cường kiểm soát sản xuất của các doanh nghiệp nhà nước"],["C","Ưu tiên đầu tư tuyệt đối cho các ngành công nghiệp nặng"],["D","Phân bổ nguồn lực xã hội dựa vào lợi thế địa lý truyền thống"]], ans:"A", exp:"Chính sách đảm bảo lợi ích chính đáng, hợp pháp và giải quyết hài hòa lợi ích giữa các giai cấp, tầng lớp là nền tảng củng cố khối đại đoàn kết toàn dân tộc."},
+  {id:"P3#4", part:3, num:"4", stem:"Việc thực hiện dân chủ xã hội chủ nghĩa trong quản lý xã hội ở Việt Nam hiện nay đòi hỏi:", opts:[["A","Tăng cường vai trò của cá nhân lãnh đạo trong hệ thống chính trị"],["B","Ưu tiên phát triển khu vực doanh nghiệp nhà nước"],["C","Phát triển đồng bộ các loại thị trường, chú trọng nâng cao đời sống người dân"],["D","Thực hiện nghiêm nguyên tắc phân công, phối hợp, kiểm soát quyền lực"]], ans:"D", exp:"Đòi hỏi thực hiện nghiêm nguyên tắc quyền lực nhà nước thống nhất, có phân công, phối hợp, kiểm soát giữa lập pháp, hành pháp, tư pháp đảm bảo quyền lực thực sự thuộc về nhân dân."},
+  {id:"P3#5", part:3, num:"5", stem:"Trong quá trình xây dựng chủ nghĩa xã hội ở Việt Nam, đặc điểm nào dưới đây phản ánh đúng thực tiễn?", opts:[["A","Chỉ phát triển kinh tế quốc doanh tập trung"],["B","Kế thừa thành tựu đạt được dưới chế độ tư bản"],["C","Giữ nguyên mô hình sản xuất truyền thống"],["D","Loại bỏ hoàn toàn các hình thức sở hữu nhỏ"]], ans:"B", exp:"Kế thừa thành tựu nhân loại đạt được dưới CNTB (đặc biệt KHCN) để phát triển nhanh lực lượng sản xuất – đúng như Lênin từng chỉ ra."},
+  {id:"P3#6", part:3, num:"6", stem:"Phương hướng phát triển văn hóa trong thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam là gì?", opts:[["A","Tập trung giáo dục duy nhất kỹ năng sản xuất"],["B","Loại bỏ hoàn toàn các giá trị truyền thống"],["C","Ưu tiên truyền thống gia trưởng và tôn giáo"],["D","Phát triển nền văn hóa tiên tiến, đậm đà bản sắc"]], ans:"D", exp:"Xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc – tiếp thu tinh hoa nhân loại, giữ gìn giá trị truyền thống tốt đẹp."},
+  {id:"P3#7", part:3, num:"7", stem:"Trong thời kỳ quá độ lên chủ nghĩa xã hội, đấu tranh giai cấp thể hiện chủ yếu như thế nào?", opts:[["A","Giải quyết các xung đột xã hội còn tồn tại"],["B","Loại bỏ hoàn toàn mọi thành phần kinh tế khác"],["C","Xây dựng xã hội không có đối thoại chính trị"],["D","Chỉ duy trì mâu thuẫn lao động trí óc"]], ans:"A", exp:"Đấu tranh giai cấp trong thời kỳ quá độ diễn ra với nội dung, hình thức mới (giáo dục, thuyết phục, biện pháp hành chính - kinh tế), nhằm giải quyết xung đột xã hội còn tồn tại."},
+  {id:"P3#8", part:3, num:"8", stem:"Đặc trưng cơ bản của chủ nghĩa xã hội về phương diện chính trị là gì?", opts:[["A","Nhà nước do giai cấp tư sản lãnh đạo"],["B","Nhà nước thuộc về nhân dân lao động"],["C","Hệ thống pháp luật kiểm soát chặt chẽ"],["D","Chuyên chính dân chủ vô sản hiện đại"]], ans:"B", exp:"Nhà nước XHCN mang bản chất giai cấp công nhân, tính nhân dân rộng rãi, thực hiện quyền lực và lợi ích của nhân dân lao động."},
+  {id:"P3#9", part:3, num:"9", stem:"Trong thực tiễn xây dựng nhà nước pháp quyền xã hội chủ nghĩa ở Việt Nam, yếu tố nào dưới đây đóng vai trò trụ cột bảo đảm quyền làm chủ của nhân dân?", opts:[["A","Cơ chế tập trung quyền lực vào một tổ chức chính trị"],["B","Việc thực hiện các chính sách đối ngoại"],["C","Hệ thống pháp luật được xây dựng và thực thi nghiêm minh"],["D","Việc tăng cường quản lý của các doanh nghiệp nhà nước"]], ans:"C", exp:"Hệ thống pháp luật đồng bộ, thực thi nghiêm minh là trụ cột bảo đảm quyền làm chủ của nhân dân, thể chế hóa và bảo vệ quyền lợi hợp pháp của công dân."},
+  {id:"P3#10", part:3, num:"10", stem:"Sự biến đổi cơ cấu xã hội - giai cấp trong quá trình phát triển kinh tế thị trường định hướng xã hội chủ nghĩa tại Việt Nam đòi hỏi giải pháp nào dưới đây?", opts:[["A","Xây dựng chính sách bảo đảm công bằng và phát triển bền vững"],["B","Tăng cường tập trung quyền lực vào một nhóm lãnh đạo chính trị"],["C","Giảm thiểu các hình thức sở hữu đa thành phần trong nền kinh tế"],["D","Ưu tiên phát triển công nghiệp nặng thay thế hoàn toàn nông nghiệp"]], ans:"A", exp:"Giải pháp cần thiết là xây dựng chính sách xã hội bảo đảm công bằng, hài hòa lợi ích, gắn phát triển bền vững, củng cố khối đại đoàn kết dân tộc."},
+  {id:"P3#11", part:3, num:"11", stem:"Yếu tố nào sau đây là đặc điểm nổi bật của Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam so với nhà nước pháp quyền tư sản?", opts:[["A","Quyền lực nhà nước là thống nhất và có kiểm soát lẫn nhau"],["B","Nhà nước đặt dưới sự lãnh đạo của Đảng Cộng sản"],["C","Nhà nước hoạt động trên cơ sở pháp luật tối cao"],["D","Nhà nước bảo đảm quyền tự do cá nhân tuyệt đối"]], ans:"B", exp:"Đặc điểm khác biệt nổi bật nhất: Nhà nước pháp quyền XHCN Việt Nam đặt dưới sự lãnh đạo của Đảng Cộng sản Việt Nam."},
+  {id:"P3#12", part:3, num:"12", stem:"Nhận định nào dưới đây thể hiện sự khác biệt về bản chất giai cấp giữa dân chủ xã hội chủ nghĩa và dân chủ tư sản?", opts:[["A","Dân chủ tư sản dựa trên sự thống nhất quyền lực nhà nước"],["B","Dân chủ tư sản đề cao quyền tự do kinh doanh, quyền tự do ngôn luận, bầu cử"],["C","Dân chủ xã hội chủ nghĩa phát triển các tổ chức xã hội độc lập"],["D","Dân chủ xã hội chủ nghĩa bảo đảm quyền lợi của đa số nhân dân lao động"]], ans:"D", exp:"Dân chủ tư sản thực chất là dân chủ của thiểu số giai cấp tư sản; dân chủ XHCN mang bản chất giai cấp công nhân nhưng bảo đảm quyền lợi cho đại đa số nhân dân lao động."},
+  {id:"P3#13", part:3, num:"13", stem:"Một nguyên tắc quan trọng để phát triển kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam là gì?", opts:[["A","Phát triển đa thành phần sở hữu"],["B","Chỉ phát triển khu vực nhà nước"],["C","Giảm vai trò của pháp luật quản lý"],["D","Đóng cửa với thị trường quốc tế"]], ans:"A", exp:"Nguyên tắc quan trọng là phát triển nền kinh tế nhiều thành phần, đa dạng hóa hình thức sở hữu, trong đó kinh tế nhà nước giữ vai trò chủ đạo."},
+  {id:"P3#14", part:3, num:"14", stem:"Biến đổi của cơ cấu xã hội - giai cấp trong thời kỳ quá độ lên chủ nghĩa xã hội chịu tác động trực tiếp nhất từ:", opts:[["A","Các yếu tố tự nhiên và điều kiện địa lý vùng miền"],["B","Ảnh hưởng của các trào lưu văn hóa quốc tế"],["C","Sự thay đổi của phương thức sản xuất"],["D","Tác động của hệ thống giáo dục đại chúng"]], ans:"C", exp:"Theo duy vật lịch sử, cơ cấu xã hội - giai cấp biến đổi phụ thuộc trực tiếp vào cơ cấu kinh tế, sự thay đổi phương thức sản xuất."},
+  {id:"P3#15", part:3, num:"15", stem:"Trong mối quan hệ giữa dân chủ xã hội chủ nghĩa và nhà nước xã hội chủ nghĩa, nguy cơ lớn nhất khi vi phạm nguyên tắc dân chủ là:", opts:[["A","Suy giảm năng lực lãnh đạo của Đảng"],["B","Sự phát triển không đồng đều về kinh tế - xã hội giữa các vùng miền"],["C","Thiếu hiệu quả trong quản lý kinh tế"],["D","Quyền lực nhà nước bị biến thành công cụ của nhóm lợi ích"]], ans:"D", exp:"Khi vi phạm nguyên tắc dân chủ, nguy cơ lớn nhất là quyền lực nhà nước bị tha hóa, biến thành công cụ phục vụ lợi ích của một nhóm nhỏ thay vì đại đa số nhân dân."},
+  {id:"P3#16", part:3, num:"16", stem:"Điều kiện cốt lõi để thực hiện quyền làm chủ của nhân dân trong nền dân chủ xã hội chủ nghĩa là:", opts:[["A","Tăng cường vai trò của các tổ chức phi chính phủ"],["B","Xây dựng và hoàn thiện cơ chế pháp luật bảo đảm dân chủ"],["C","Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa"],["D","Mở rộng hợp tác quốc tế trong lĩnh vực pháp luật"]], ans:"B", exp:"Điều kiện cốt lõi là có cơ chế, thể chế pháp luật cụ thể để thể chế hóa và bảo đảm quyền dân chủ trên thực tế."},
+  {id:"P3#17", part:3, num:"17", stem:"Theo quan điểm Mác - Lênin, thời kỳ quá độ lên chủ nghĩa xã hội có gì đặc trưng?", opts:[["A","Xen kẽ nhiều yếu tố kinh tế, xã hội cũ mới"],["B","Chỉ tồn tại kinh tế tư bản chủ nghĩa"],["C","Không còn giai cấp, xã hội đồng đều"],["D","Chỉ có nhà nước chuyên chính độc quyền"]], ans:"A", exp:"Thời kỳ quá độ là thời kỳ cải biến sâu sắc, còn tồn tại đan xen nhiều thành phần kinh tế, hình thức sở hữu, giai cấp, tầng lớp – cả yếu tố cũ và mới."},
+  {id:"P3#18", part:3, num:"18", stem:"Điểm khác biệt cơ bản giữa dân chủ chủ nô, dân chủ tư sản và dân chủ xã hội chủ nghĩa nằm ở:", opts:[["A","Sự phát triển của nền kinh tế"],["B","Cách thức tổ chức bộ máy nhà nước"],["C","Đối tượng sở hữu quyền lực nhà nước"],["D","Sự phát triển của hệ thống pháp luật"]], ans:"C", exp:"Điểm khác biệt cơ bản là bản chất giai cấp: quyền lực nhà nước thuộc về giai cấp nào, phục vụ lợi ích giai cấp nào (chủ nô, tư sản, hay nhân dân lao động)."},
+  {id:"P3#19", part:3, num:"19", stem:"Yếu tố quyết định để thành công trong quá trình quá độ lên chủ nghĩa xã hội ở Việt Nam là gì?", opts:[["A","Giảm chú trọng phát triển nguồn nhân lực"],["B","Chỉ dựa vào viện trợ kinh tế quốc tế"],["C","Hạn chế chuyển giao công nghệ hiện đại"],["D","Phát huy nội lực, hội nhập quốc tế sâu rộng"]], ans:"D", exp:"Yếu tố quyết định là kết hợp sức mạnh dân tộc với sức mạnh thời đại – phát huy nội lực làm nền tảng, đồng thời chủ động hội nhập quốc tế sâu rộng."},
+  {id:"P3#20", part:3, num:"20", stem:"Khó khăn lớn nhất trong việc duy trì khối liên minh giai cấp, tầng lớp trong thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam là gì?", opts:[["A","Đơn giản hóa mọi hình thức sở hữu trong nền kinh tế"],["B","Tăng cường hợp tác giữa các tổ chức xã hội truyền thống"],["C","Xuất hiện mâu thuẫn lợi ích mới giữa các nhóm xã hội"],["D","Tối ưu hóa vai trò của cá nhân trong phát triển xã hội"]], ans:"C", exp:"Nền kinh tế thị trường nhiều thành phần làm cơ cấu xã hội - giai cấp biến đổi phức tạp, nảy sinh mâu thuẫn lợi ích mới (phân hóa giàu nghèo...) – thách thức lớn nhất cho khối đại đoàn kết."},
+
+  // PHẦN 4 (20 câu)
+  {id:"P4#1", part:4, num:"1", stem:"Theo quan điểm của C. Mác và Ph. Ăngghen, đặc trưng cơ bản nào xác định vai trò quyết định của gia đình đối với sự tồn tại và phát triển xã hội trong thời kỳ quá độ lên chủ nghĩa xã hội?", opts:[["A","Gia đình duy trì quyền lực kinh tế của nam giới trong xã hội hiện đại"],["B","Gia đình thực hiện chức năng tái sản xuất ra con người"],["C","Gia đình là nơi bảo lưu các tập quán văn hóa truyền thống lạc hậu"],["D","Gia đình tạo điều kiện cho sự cạnh tranh cá nhân phát triển tự do nhất"]], ans:"B", exp:"Gia đình có vai trò quyết định vì thực hiện chức năng tái sản xuất ra con người (thể chất và tinh thần), cung cấp nguồn lực lao động cho xã hội."},
+  {id:"P4#2", part:4, num:"2", stem:"Chức năng giáo dục của gia đình trong xã hội hiện đại có mối quan hệ như thế nào với giáo dục xã hội?", opts:[["A","Giáo dục gia đình đóng vai trò duy nhất, quyết định toàn bộ nhân cách cá nhân"],["B","Giáo dục gia đình và xã hội vận hành hoàn toàn tách biệt nhau"],["C","Giáo dục xã hội hoàn toàn thay thế chức năng giáo dục của gia đình"],["D","Giáo dục xã hội bao trùm lên giáo dục gia đình, đặt ra yêu cầu và mục tiêu mới"]], ans:"D", exp:"Giáo dục gia đình phải gắn kết chặt chẽ với giáo dục xã hội, không thể tách biệt hay thay thế hoàn toàn cho nhau, cần kết hợp hài hòa để giáo dục con người toàn diện."},
+  {id:"P4#3", part:4, num:"3", stem:"Trong các yếu tố sau, yếu tố nào được xem là cơ sở kinh tế - xã hội chủ yếu để xây dựng gia đình trong thời kỳ quá độ lên chủ nghĩa xã hội theo quan điểm Mác - Lênin?", opts:[["A","Tăng cường chế độ tư hữu về tư liệu sản xuất"],["B","Xóa bỏ chế độ tư hữu, củng cố quan hệ sản xuất xã hội chủ nghĩa"],["C","Đề cao vai trò tuyệt đối của nam giới trong kinh tế gia đình"],["D","Phát triển nền kinh tế hàng hóa quy mô lớn, chú trọng công nghệ"]], ans:"B", exp:"Cơ sở kinh tế - xã hội chủ yếu là xóa bỏ chế độ tư hữu tư liệu sản xuất – điều kiện để xóa bỏ cơ sở của chế độ hôn nhân gia trưởng, bất bình đẳng, xây dựng gia đình bình đẳng, tiến bộ."},
+  {id:"P4#4", part:4, num:"4", stem:"Chọn phương án thể hiện đúng nhất nguyên tắc xây dựng gia đình văn hóa trong thời kỳ công nghiệp hóa, hiện đại hóa đất nước theo quan điểm của Đảng và Nhà nước Việt Nam hiện nay.", opts:[["A","Đánh giá chất lượng gia đình văn hóa chỉ dựa trên thu nhập kinh tế"],["B","Kết hợp hài hòa giữa giá trị truyền thống tốt đẹp và tinh hoa văn hóa nhân loại"],["C","Nhấn mạnh thành tích phong trào, xét danh hiệu dựa trên cảm tính của cộng đồng"],["D","Đề cao vai trò của truyền thống, loại bỏ hoàn toàn các giá trị gia đình hiện đại"]], ans:"B", exp:"Nguyên tắc là kế thừa giá trị truyền thống tốt đẹp của gia đình Việt Nam, đồng thời tiếp thu giá trị tiến bộ, tinh hoa văn hóa nhân loại về gia đình."},
+  {id:"P4#5", part:4, num:"5", stem:"Quan điểm của chủ nghĩa Mác - Lênin về việc phát huy giá trị tôn giáo trong công cuộc xây dựng xã hội mới là:", opts:[["A","Tôn trọng quyền tự do tín ngưỡng, tôn giáo"],["B","Khuyến khích tôn giáo phát triển không giới hạn"],["C","Loại bỏ hoàn toàn tôn giáo khỏi đời sống xã hội"],["D","Đặt tôn giáo dưới sự kiểm soát tuyệt đối của nhà nước"]], ans:"A", exp:"Chủ nghĩa Mác - Lênin chủ trương tôn trọng, bảo đảm quyền tự do tín ngưỡng, tôn giáo và tự do không tín ngưỡng của nhân dân, phát huy giá trị văn hóa, đạo đức tốt đẹp của tôn giáo phù hợp xã hội mới."},
+  {id:"P4#6", part:4, num:"6", stem:"Việc chuyển từ kinh tế tự cấp tự túc sang kinh tế hàng hóa hiện đại đã ảnh hưởng như thế nào đến các chức năng truyền thống của gia đình Việt Nam?", opts:[["A","Gia đình giữ nguyên vai trò truyền thống, không có biến đổi nào đáng kể"],["B","Gia đình trở nên phụ thuộc hoàn toàn vào sự hỗ trợ của xã hội, kinh tế hộ gia đình phải đặt trong sự cạnh tranh quyết liệt"],["C","Gia đình chỉ thực hiện chức năng tiêu dùng, không còn vai trò sản xuất, chú trọng đảm bảo nhu cầu tâm sinh lý, duy trì tình cảm"],["D","Gia đình mở rộng khả năng tham gia vào kinh tế thị trường, nhưng cũng đối mặt với nhiều khó khăn, thách thức mới"]], ans:"D", exp:"Kinh tế hàng hóa hiện đại giúp gia đình mở rộng cơ hội tham gia sản xuất, kinh doanh, nhưng cũng đối mặt cạnh tranh, rủi ro, tác động đến quan hệ, chức năng truyền thống."},
+  {id:"P4#7", part:4, num:"7", stem:"Sự biến đổi về quy mô và kết cấu của gia đình Việt Nam trong thời kỳ quá độ lên chủ nghĩa xã hội phản ánh đặc điểm nào sau đây?", opts:[["A","Gia đình đơn thân hoàn toàn thay thế mô hình gia đình cũ"],["B","Gia đình nhiều thế hệ sống chung vẫn phổ biến, đóng vai trò chủ đạo"],["C","Gia đình hạt nhân quy mô nhỏ ngày càng phổ biến ở đô thị và nông thôn"],["D","Số lượng gia đình truyền thống tăng nhanh trong xã hội hiện đại"]], ans:"C", exp:"Gắn với công nghiệp hóa, hiện đại hóa, đô thị hóa, gia đình VN biến đổi từ gia đình truyền thống nhiều thế hệ sang gia đình hạt nhân ngày càng phổ biến."},
+  {id:"P4#8", part:4, num:"8", stem:"Phân tích vai trò của nhà nước xã hội chủ nghĩa trong việc bảo đảm bình đẳng giới trong gia đình thời kỳ quá độ lên chủ nghĩa xã hội, nhận định nào phù hợp nhất với luận điểm của V.I. Lênin?", opts:[["A","Nhà nước xã hội chủ nghĩa xóa bỏ đặc quyền của nam giới, bảo vệ quyền bình đẳng phụ nữ"],["B","Nhà nước xã hội chủ nghĩa giao toàn bộ quyền lực kinh tế cho các gia đình truyền thống"],["C","Nhà nước xã hội chủ nghĩa duy trì các quy định pháp luật cũ, bảo vệ đặc quyền của nam giới"],["D","Nhà nước xã hội chủ nghĩa thúc đẩy hôn nhân đa thê để phát triển dân số"]], ans:"A", exp:"Theo Lênin, nhà nước XHCN xóa bỏ đặc quyền nam giới, xóa bỏ cơ sở kinh tế-xã hội và pháp lý của bất bình đẳng giới, thu hút phụ nữ vào lao động xã hội."},
+  {id:"P4#9", part:4, num:"9", stem:"Một số nhóm tôn giáo mới phát triển mạnh trong cộng đồng dân tộc thiểu số gây ảnh hưởng xấu tới đoàn kết toàn dân. Biện pháp phù hợp nhất về mặt chính sách là:", opts:[["A","Cắt giảm toàn bộ hỗ trợ kinh tế - xã hội cho địa bàn có tôn giáo mới"],["B","Kết hợp vận động quần chúng, tăng cường giáo dục pháp luật và phát triển kinh tế - xã hội vùng dân tộc"],["C","Áp dụng các biện pháp cưỡng chế hành chính đối với toàn bộ các nhóm tôn giáo mới lợi dụng chính sách tôn giáo để chống phá"],["D","Loại bỏ các yếu tố tôn giáo trong các vùng dân tộc thiểu số"]], ans:"B", exp:"Biện pháp phù hợp là kết hợp đồng bộ: vận động quần chúng, giáo dục pháp luật, phát triển kinh tế - xã hội vùng dân tộc – giải quyết tận gốc nguyên nhân, tránh biện pháp cực đoan."},
+  {id:"P4#10", part:4, num:"10", stem:"Trong điều kiện phát triển của kinh tế thị trường định hướng xã hội chủ nghĩa, mâu thuẫn cơ bản nào đặt ra đối với gia đình Việt Nam hiện đại?", opts:[["A","Tăng cường sự gắn bó giữa các thế hệ trong đại gia đình, các thành viên quan tâm nhau"],["B","Quy mô gia đình ngày càng tăng, giảm thiểu các mâu thuẫn thế hệ và việc phân chia tài sản"],["C","Sự rời rạc, lỏng lẻo trong quan hệ giữa các thành viên do ảnh hưởng của lối sống mới"],["D","Gia đình truyền thống phát triển mạnh mẽ, lấn át gia đình hạt nhân"]], ans:"C", exp:"Bên cạnh mặt tích cực, gia đình VN hiện đại đối mặt nguy cơ quan hệ gia đình lỏng lẻo, rời rạc hơn do lối sống công nghiệp, áp lực kinh tế."},
+  {id:"P4#11", part:4, num:"11", stem:"Để giải quyết hiệu quả mối quan hệ dân tộc và tôn giáo ở Việt Nam hiện nay, chủ trương nhất quán của Đảng và Nhà nước ta là:", opts:[["A","Ưu tiên phát triển vùng dân tộc thiểu số thông qua các dự án hợp tác quốc tế"],["B","Xây dựng nền kinh tế thị trường định hướng xã hội chủ nghĩa, đồng thời kiểm soát mọi hoạt động tôn giáo"],["C","Tăng cường kiểm soát các hoạt động tôn giáo và hạn chế truyền đạo trái phép"],["D","Thực hiện quyền tự do tín ngưỡng, không tín ngưỡng và bảo đảm quyền bình đẳng giữa các dân tộc"]], ans:"D", exp:"Chủ trương nhất quán: tôn trọng, bảo đảm quyền tự do tín ngưỡng, đồng thời bảo đảm các dân tộc bình đẳng, đoàn kết, giúp nhau cùng phát triển."},
+  {id:"P4#12", part:4, num:"12", stem:"Trong bối cảnh hội nhập quốc tế sâu rộng, vấn đề dân tộc và tôn giáo ở Việt Nam có nguy cơ bị các thế lực thù địch lợi dụng nhằm:", opts:[["A","Củng cố sự đồng thuận xã hội trên nền tảng tôn giáo"],["B","Khơi dậy truyền thống yêu nước của các dân tộc thiểu số"],["C","Thúc đẩy các giá trị văn hóa truyền thống dân tộc phát triển"],["D","Kích động ly khai, chia rẽ khối đại đoàn kết dân tộc"]], ans:"D", exp:"Các thế lực thù địch thường lợi dụng dân tộc, tôn giáo (dưới chiêu bài \"dân chủ\", \"nhân quyền\") để kích động ly khai, chia rẽ khối đại đoàn kết toàn dân tộc."},
+  {id:"P4#13", part:4, num:"13", stem:"Việc xây dựng chế độ hôn nhân tiến bộ trong thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam chủ yếu nhằm mục tiêu nào dưới đây?", opts:[["A","Đảm bảo quyền tự do lựa chọn bạn đời, xây dựng hôn nhân bình đẳng"],["B","Khuyến khích hôn nhân đa thê nhằm duy trì nòi giống, đảm bảo nguồn lực"],["C","Duy trì các hình thức hôn nhân truyền thống để bảo tồn văn hóa"],["D","Giới hạn quyền ly hôn để bảo vệ tài sản gia đình, tránh tình trạng bạo lực"]], ans:"A", exp:"Mục tiêu chủ yếu là bảo đảm hôn nhân tự nguyện, tự do lựa chọn bạn đời, xây dựng hôn nhân một vợ một chồng, bình đẳng, tiến bộ dựa trên tình yêu chân chính."},
+  {id:"P4#14", part:4, num:"14", stem:"Ở Việt Nam, giải quyết hài hòa quan hệ dân tộc và tôn giáo trong quá trình xây dựng chủ nghĩa xã hội cần:", opts:[["A","Xóa bỏ các đặc trưng riêng về văn hóa của từng dân tộc, từng tôn giáo, từng vùng miền"],["B","Thực hiện nhất quán chính sách đại đoàn kết dân tộc, bảo đảm tự do tín ngưỡng"],["C","Đặt lợi ích của một dân tộc, một tôn giáo lên trên toàn thể lợi ích của quốc gia-dân tộc"],["D","Coi tín ngưỡng, tôn giáo là yếu tố cần kiểm soát tuyệt đối trong mọi lĩnh vực"]], ans:"B", exp:"Cần thực hiện nhất quán chính sách đại đoàn kết toàn dân tộc và bảo đảm quyền tự do tín ngưỡng, đặt lợi ích chung quốc gia - dân tộc lên hàng đầu."},
+  {id:"P4#15", part:4, num:"15", stem:"Để phòng ngừa hiện tượng các thế lực lợi dụng vấn đề tôn giáo, dân tộc chống phá nhà nước, biện pháp quản lý hiệu quả nhất là:", opts:[["A","Tăng cường phối hợp giữa chính quyền, lực lượng an ninh và tổ chức tôn giáo, kết hợp vận động quần chúng"],["B","Đưa tất cả các hoạt động tín ngưỡng, tôn giáo về phạm vi địa phương, phát huy sự chủ động của địa phương"],["C","Áp đặt các hạn chế nghiêm ngặt đối với mọi hoạt động tôn giáo"],["D","Thực hiện kiểm duyệt toàn bộ tài liệu tôn giáo trên cả nước"]], ans:"A", exp:"Biện pháp hiệu quả nhất là kết hợp đồng bộ giữa chính quyền, an ninh, tổ chức tôn giáo hợp pháp và vận động quần chúng – tạo đồng thuận, ngăn chặn từ sớm."},
+  {id:"P4#16", part:4, num:"16", stem:"Khi xuất hiện hiện tượng một nhóm tôn giáo mới có hoạt động mê tín, trái pháp luật tại vùng đồng bào dân tộc thiểu số, giải pháp tối ưu cần áp dụng là:", opts:[["A","Tiến hành xử lý hành chính và tuyên truyền pháp luật về tín ngưỡng, tôn giáo"],["B","Phân biệt đối xử với nhóm tôn giáo mới để bảo vệ truyền thống dân tộc"],["C","Hạn chế quyền tự do tín ngưỡng của cộng đồng dân tộc thiểu số đó"],["D","Đình chỉ toàn bộ các hoạt động tôn giáo trong khu vực có nhóm mới xuất hiện"]], ans:"A", exp:"Giải pháp phù hợp là xử lý đúng người, đúng hành vi vi phạm pháp luật kết hợp tuyên truyền giáo dục pháp luật – không phân biệt đối xử hay hạn chế toàn bộ cộng đồng."},
+  {id:"P4#17", part:4, num:"17", stem:"Đặc trưng cơ bản nào sau đây thể hiện rõ nhất bản sắc của mỗi dân tộc trong cộng đồng quốc gia đa dân tộc Việt Nam?", opts:[["A","Có chung một lãnh thổ ổn định và đặc quyền về chính trị"],["B","Có chung một ngôn ngữ và truyền thống văn hóa đặc thù"],["C","Có chung một nền kinh tế sản xuất hiện đại"],["D","Có chung một hệ thống chính trị do nhà nước kiểm soát"]], ans:"B", exp:"Đặc trưng cơ bản nhất thể hiện bản sắc riêng của mỗi dân tộc là có chung ngôn ngữ và truyền thống văn hóa, phong tục tập quán đặc thù."},
+  {id:"P4#18", part:4, num:"18", stem:"Trong bối cảnh hội nhập quốc tế và phát triển kinh tế tri thức, giải pháp nào sau đây có ý nghĩa quyết định nhằm nâng cao chất lượng giáo dục, xây dựng gia đình Việt Nam vững mạnh thời kỳ quá độ lên chủ nghĩa xã hội?", opts:[["A","Giới hạn vai trò trung tâm của nhà trường, đề cao tuyệt đối vai trò giáo dục gia đình"],["B","Ưu tiên phát triển các mô hình gia đình truyền thống, không tiếp thu giá trị mới"],["C","Đầu tư phát triển hệ thống giáo dục, kết hợp hài hòa giáo dục gia đình và giáo dục xã hội"],["D","Bỏ qua các giá trị đạo đức truyền thống, chỉ tập trung vào giáo dục kỹ năng sống, ngoại ngữ"]], ans:"C", exp:"Giải pháp quyết định là đầu tư phát triển hệ thống giáo dục, kết hợp hài hòa giáo dục gia đình – nhà trường – xã hội, không tuyệt đối hóa hay xem nhẹ môi trường nào."},
+  {id:"P4#19", part:4, num:"19", stem:"Để nâng cao đoàn kết các dân tộc trong điều kiện Việt Nam là quốc gia đa dân tộc, chính sách ưu tiên hàng đầu cần thực hiện là:", opts:[["A","Đẩy mạnh truyền bá ngôn ngữ dân tộc đa số đến các tộc người khác"],["B","Tổ chức các sự kiện giao lưu văn hóa cấp quốc gia thường xuyên"],["C","Phát triển kinh tế - xã hội toàn diện, thu hẹp khoảng cách vùng miền"],["D","Tập trung xây dựng hạ tầng kỹ thuật tại các vùng đô thị phát triển"]], ans:"C", exp:"Chính sách ưu tiên hàng đầu là phát triển kinh tế - xã hội toàn diện vùng dân tộc thiểu số, thu hẹp khoảng cách phát triển – giải quyết gốc rễ vấn đề, tạo nền tảng đoàn kết thực chất."},
+  {id:"P4#20", part:4, num:"20", stem:"Khi có mâu thuẫn lợi ích kinh tế giữa các dân tộc thiểu số tại một địa phương đa dân tộc, chính sách tổng thể cần được áp dụng là:", opts:[["A","Khuyến khích các dân tộc tự giải quyết thông qua truyền thống phong tục riêng"],["B","Ưu tiên phát triển cho dân tộc có dân số đông nhất trong khu vực, đầu tư tài chính, nguồn lực chăm lo cho đồng bào tất cả các dân tộc"],["C","Đẩy mạnh di cư nội bộ giữa các dân tộc để tái phân bố nguồn lực"],["D","Phát triển các chương trình đầu tư chung, đảm bảo công bằng và tạo điều kiện phát triển cho từng dân tộc"]], ans:"D", exp:"Chính sách tổng thể phù hợp là phát triển chương trình đầu tư chung, đảm bảo công bằng, hài hòa lợi ích, tạo điều kiện phát triển bình đẳng cho từng dân tộc."}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'cnxhkh-sp1035-vi-v1';
+const THEME_KEY = 'cnxhkh-sp1035-theme';
+
+// Quản lý giao diện Sáng / Tối
+function getEffectiveTheme() {
+  const saved = document.documentElement.dataset.theme;
+  if (saved === 'light' || saved === 'dark') return saved;
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+function updateThemeBtn() {
+  const t = getEffectiveTheme();
+  $('themeIcon').textContent = t === 'dark' ? '☀️' : '🌙';
+  $('themeText').textContent = t === 'dark' ? 'Giao diện Sáng' : 'Giao diện Tối';
+}
+try {
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+} catch (e) {}
+updateThemeBtn();
+
+$('bTheme').addEventListener('click', () => {
+  const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  updateThemeBtn();
+});
+
+// Trạng thái làm bài
+let st = {ans:{}, mark:{}, order:null, cur:null};
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (s && s.ans) st = Object.assign(st, s);
+  if (!st.mark) st.mark = {};
+} catch (e) {}
+
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+};
+
+const byId = Object.fromEntries(Q.map(q => [q.id, q]));
+let list = [];
+const baseOrder = () => st.order && st.order.length === Q.length ? st.order : Q.map(q => q.id);
+
+function filter() {
+  const part = $('fPart').value;
+  const mode = $('fMode').value;
+  list = baseOrder()
+    .map(id => byId[id])
+    .filter(q => q
+      && (!part || String(q.part) === part)
+      && (mode === 'all'
+        || (mode === 'todo' && !st.ans[q.id])
+        || (mode === 'wrong' && st.ans[q.id] && st.ans[q.id] !== q.ans)
+        || (mode === 'mark' && st.mark[q.id]))
+    );
+  if (!list.some(q => q.id === st.cur)) st.cur = list[0] ? list[0].id : null;
+  render();
+}
+
+function stats() {
+  let ok = 0, bad = 0;
+  list.forEach(q => {
+    const a = st.ans[q.id];
+    if (a) a === q.ans ? ok++ : bad++;
+  });
+  $('sDone').textContent = ok + bad;
+  $('sOk').textContent = ok;
+  $('sBad').textContent = bad;
+  $('sTot').textContent = list.length;
+  $('sMark').textContent = Object.keys(st.mark).filter(k => st.mark[k]).length;
+  $('pbar').style.width = list.length ? ((ok + bad) / list.length * 100) + '%' : '0';
+
+  const g = {};
+  Q.forEach(q => {
+    const a = st.ans[q.id];
+    if (!a) return;
+    const p = String(q.part);
+    g[p] = g[p] || [0, 0];
+    g[p][1]++;
+    if (a === q.ans) g[p][0]++;
+  });
+
+  const rows = Object.keys(SEC)
+    .filter(k => g[k])
+    .map(k => {
+      const [o, n] = g[k];
+      return `<div class="row"><span><span>${esc(SEC[k])}</span><b>${o}/${n}</b></span><div class="t"><i style="width:${(o / n * 100).toFixed(1)}%"></i></div></div>`;
+    });
+  $('secs').innerHTML = rows.join('') || '<p class="empty" style="margin:0">Làm vài câu để thấy thống kê.</p>';
+}
+
+function render() {
+  stats();
+  $('grid').innerHTML = list.map((q, i) => {
+    const a = st.ans[q.id];
+    const c = a ? (a === q.ans ? 'ok' : 'bad') : '';
+    return `<button type="button" data-id="${esc(q.id)}" class="${c}${st.mark[q.id] ? ' m' : ''}${q.id === st.cur ? ' cur' : ''}" aria-label="Câu ${i + 1}${st.mark[q.id] ? ', đã đánh dấu' : ''}">${i + 1}</button>`;
+  }).join('');
+
+  const i = list.findIndex(q => q.id === st.cur);
+  if (i < 0) {
+    $('qcard').innerHTML = '<p class="empty">Không có câu nào khớp bộ lọc này.</p>';
+    save();
+    return;
+  }
+
+  const q = list[i];
+  const a = st.ans[q.id];
+  const opts = q.opts.map(([l, t]) => {
+    let c = '';
+    if (a) {
+      if (l === q.ans) c = 'ok';
+      else if (l === a) c = 'bad';
+    }
+    return `<button type="button" class="opt ${c}" data-l="${esc(l)}" ${a ? 'disabled' : ''}><span class="l">${esc(l)}</span><span>${esc(t)}</span></button>`;
+  }).join('');
+
+  let fb = '';
+  if (a) {
+    const right = a === q.ans;
+    fb = `<div class="fb ${right ? 'ok' : 'bad'}"><h3>${right ? 'Chính xác' : 'Chưa đúng, đáp án là ' + esc(q.ans)}</h3><p>${esc(q.exp)}</p></div>`;
+  }
+
+  $('qcard').innerHTML =
+    `<div class="meta">`
+    + `<span class="tag ch">Phần ${q.part}</span>`
+    + `<span class="tag">${esc(SEC[String(q.part)])}</span>`
+    + `<span class="tag">Nguồn: Phần ${q.part} · Câu ${esc(q.num)}</span>`
+    + (st.mark[q.id] ? '<span class="tag mk">Đã đánh dấu</span>' : '')
+    + `</div>`
+    + `<p class="qn">Câu ${i + 1} / ${list.length}</p>`
+    + `<p class="stem">${esc(q.stem)}</p>`
+    + `<div class="opts">${opts}</div>`
+    + fb
+    + `<div class="nav">`
+    + `<button type="button" id="bPrev" ${i === 0 ? 'disabled' : ''}>← Câu trước</button>`
+    + `<div>`
+    + `<button type="button" id="bMark" class="mk${st.mark[q.id] ? ' on' : ''}" aria-pressed="${st.mark[q.id] ? 'true' : 'false'}">${st.mark[q.id] ? 'Bỏ đánh dấu' : 'Đánh dấu xem lại'}</button>`
+    + (a ? '<button type="button" id="bRedo">Làm lại câu này</button>' : '')
+    + `<button type="button" class="pri" id="bNext" ${i === list.length - 1 ? 'disabled' : ''}>Câu tiếp →</button>`
+    + `</div></div>`;
+
+  save();
+}
+
+function go(d) {
+  const i = list.findIndex(q => q.id === st.cur);
+  const n = list[i + d];
+  if (n) {
+    st.cur = n.id;
+    render();
+    $('qcard').scrollIntoView({block: 'nearest'});
+  }
+}
+
+function pick(l) {
+  const q = byId[st.cur];
+  if (!q || st.ans[q.id] || !q.opts.some(o => o[0] === l)) return;
+  st.ans[q.id] = l;
+  render();
+}
+
+function mark() {
+  const q = byId[st.cur];
+  if (!q) return;
+  if (st.mark[q.id]) delete st.mark[q.id];
+  else st.mark[q.id] = 1;
+  if ($('fMode').value === 'mark') filter();
+  else render();
+}
+
+$('qcard').addEventListener('click', e => {
+  const o = e.target.closest('.opt');
+  if (o) return pick(o.dataset.l);
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'bPrev') go(-1);
+  else if (b.id === 'bNext') go(1);
+  else if (b.id === 'bRedo') { delete st.ans[st.cur]; render(); }
+  else if (b.id === 'bMark') mark();
+});
+
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) {
+    st.cur = b.dataset.id;
+    render();
+  }
+});
+
+['fPart', 'fMode'].forEach(id => $(id).addEventListener('change', filter));
+
+$('bShuf').addEventListener('click', () => {
+  const a = Q.map(q => q.id);
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  st.order = a;
+  st.cur = null;
+  filter();
+});
+
+$('bReset').addEventListener('click', () => {
+  st.ans = {};
+  st.order = null;
+  st.cur = null;
+  filter();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight') go(1);
+  else if (e.key === 'ArrowLeft') go(-1);
+  else if (e.key === 'm' || e.key === 'M') mark();
+  else if (/^[a-dA-D]$/.test(e.key)) pick(e.key.toUpperCase());
+});
+
+filter();
+}
+</script>
+</body>
+</html>
